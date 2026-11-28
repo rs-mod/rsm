@@ -20,6 +20,7 @@ public class Hud extends Module {
     @SuppressWarnings("unused")
     private static final Hud instance = new Hud();
     private final GroupSetting<TimeHud> timeHud = new GroupSetting<>("Time", new TimeHud(this));
+    private final GroupSetting<CPSHud> cps = new GroupSetting<>("CPS", new CPSHud(this));
 
     private static TitleInfo titleInfo = null;
     private static TitleInfo subTitleInfo = null;

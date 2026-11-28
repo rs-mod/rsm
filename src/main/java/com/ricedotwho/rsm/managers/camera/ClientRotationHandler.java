@@ -137,6 +137,16 @@ public class ClientRotationHandler implements CameraRotationProvider, Accessor {
     @SuppressWarnings({"unused"})
     public static void registerProvider(ClientRotationProvider provider) {
         providers.add(provider);
+        if (!desynced && !provider.isDesyncPaused()) {
+            desynced = true;
+            if (Float.isNaN(clientYaw)) {
+                clientYaw = mc.player.getYRot();
+            }
+            if (Float.isNaN(clientPitch)) {
+                clientPitch = mc.player.getXRot();
+            }
+            CameraHandler.registerProvider(instance);
+        }
     }
 
 

@@ -69,7 +69,7 @@ public class WorldRenderer implements Accessor {
                 .rotate(mc.gameRenderer.mainCamera().rotation())
                 .scale(scaleFactor, -scaleFactor, scaleFactor);
 
-        context.submitNodeCollector().submitText(stack, x, 0f, content.getVisualOrderText(), shadow, displayMode, LightCoordsUtil.FULL_BRIGHT, -1, color.getARGB(), outline.getARGB());
+        context.submitNodeCollector().submitText(stack, x, 0f, content.getVisualOrderText(), shadow, displayMode, LightCoordsUtil.FULL_BRIGHT, color.getARGB(), Color.TRANSPARENT.getARGB(), outline.getARGB());
         stack.popPose();
     }
 

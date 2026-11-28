@@ -161,7 +161,7 @@ public class Ether extends Module implements CameraPositionProvider {
 
     @SubscribeEvent(receiveCancelled = true)
     public void onReceiveSound(PacketEvent.MainReceivePre event, ClientboundSoundPacket packet) {
-        if (!this.isEnabled() || !this.etherwarpSound.getValue() || packet.getSound().value() != SoundEvents.ENDER_DRAGON_HURT) return;
+        if (!this.isEnabled() || !this.etherwarpSound.getValue() || packet.getSound().value() != SoundEvents.ENDER_DRAGON_HURT || packet.getVolume() != 1f || packet.getPitch() != 0.53968257f) return;
         if (!zeroPingSound.getValue()) {
             playEtherwarpSound();
         }
