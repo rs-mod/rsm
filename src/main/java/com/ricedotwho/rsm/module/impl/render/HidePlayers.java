@@ -29,7 +29,7 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 @Getter
-@ModuleInfo(aliases = "Hide", id = "HideEntity", category = Category.RENDER)
+@ModuleInfo(aliases = "Hide", id = "hide-players", category = Category.RENDER)
 public class HidePlayers extends Module {
     @Getter
     protected static HidePlayers instance = new HidePlayers();

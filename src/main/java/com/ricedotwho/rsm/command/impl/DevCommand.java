@@ -25,10 +25,12 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -282,6 +284,28 @@ public class DevCommand extends Command {
                                     return 1;
                                 })
                         )
+                ).then(literal("nearbyTeams")
+                        .executes(_ -> {
+                            AABB aabb = new AABB(mc.player.blockPosition()).inflate(10);
+                            for (Entity mob : mc.level.getEntities(null, aabb)) {
+                                var team = mob.getTeam();
+                                if (team == null) {
+                                    ChatUtils.chat("a");
+                                    return 1;
+                                }
+                                var prefix = team.getPlayerPrefix();
+                                var suffix = team.getPlayerSuffix();
+                                var a = team.getName();
+                                var b = team.getColor().orElse(null);
+                                var c = team.getPlayers();
+                                var d = team.getCollisionRule();
+                                var f = team.getDeathMessageVisibility();
+                                var g = team.isAllowFriendlyFire();
+                                RSM.getLogger().info("normal mob prefix: $prefix suffix: $suffix name: $a players: $c color $b collision: $d death msg $f friendly fire: $g");
+                                ChatUtils.chat("normal mob prefix: $prefix suffix: $suffix name: $a players: $c color $b collision: $d death msg $f friendly fire: $g");
+                            }
+                            return 1;
+                        })
                 );
     }
 }

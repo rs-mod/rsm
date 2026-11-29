@@ -77,33 +77,24 @@ public class KeybindManager {
     }
 
     private class KeyList {
-        private final List<Keybind> gui = new ArrayList<>();
-        private final List<Keybind> nonGui = new ArrayList<>();
+        private final List<Keybind> keybinds = new ArrayList<>();
 
         private void add(Keybind keybind) {
-            if (keybind.isAllowGui()) {
-                this.gui.add(keybind);
-            } else {
-                this.nonGui.add(keybind);
-            }
+            this.keybinds.add(keybind);
         }
 
         private boolean remove(Keybind keybind) {
-            return this.nonGui.remove(keybind) || this.gui.remove(keybind);
+            return this.keybinds.remove(keybind);
         }
 
         private boolean containsAny(Keybind keybind) {
-            return this.gui.contains(keybind) || this.nonGui.contains(keybind);
+            return this.keybinds.contains(keybind);
         }
 
         private boolean trigger(boolean gui) {
             boolean bl = false;
-            if (!gui) {
-                for (Keybind key : this.nonGui) {
-                    if (key.run()) bl = true;
-                }
-            }
-            for (Keybind key : this.gui) {
+            for (Keybind key : this.keybinds) {
+                if (gui && !key.isAllowGui()) continue;
                 if (key.run()) bl = true;
             }
             return bl;

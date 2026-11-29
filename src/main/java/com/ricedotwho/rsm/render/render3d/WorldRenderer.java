@@ -283,13 +283,13 @@ public class WorldRenderer implements Accessor {
     public void ring(LevelRenderContext context, Vec3 pos, Color colour, boolean depth = false, float radius = DEFAULT_RADIUS, int slices = DEFAULT_SLICE_COUNT, int layers = DEFAULT_RING_LAYERS) {
         translateCamera(context);
         var stack = context.poseStack();
-        submit(context, stack, resolveLineRenderType(depth, colour.isFullyOpaque()), depth, (pose, buffer) -> {
+        submit(context, stack, resolveLineRenderType(depth, false), depth, (pose, buffer) -> {
             int factor = ringQuality(pos);
             if (factor == 0) return;
             int s = slices / factor;
             int l = layers / factor;
             VertexRenderer.renderRing(
-                    stack.last(),
+                    pose,
                     buffer,
                     pos,
                     radius,

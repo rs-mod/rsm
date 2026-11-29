@@ -84,7 +84,9 @@ public class MobHighlight extends Module {
                         var name = e.getCustomName().getString().stripFormatting();
                         if (!name.contains("✯ ") || !name.endsWith("❤")) return;
                         var mob = getMobEntity(e);
-                        if (mob != null && !mob.isDeadOrDying()) tracked.add(new Tracked(Type.STARRED, getMobEntity(e)));
+                        if (mob != null && !mob.isDeadOrDying()) {
+                            tracked.add(new Tracked(Type.STARRED, mob));
+                        }
                     }
                     case Entity e when custom && !(e instanceof ArmorStand) -> {
                         var name = it.getName().getString();
