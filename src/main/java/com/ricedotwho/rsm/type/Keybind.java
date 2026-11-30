@@ -14,39 +14,27 @@ public class Keybind {
     protected InputConstants.Key key;
     @Setter
     protected transient BooleanSupplier runnable;
-    @Getter
-    private final boolean cancel;
     private int clickCount = 0;
 
     public Keybind(Keybind keybind) {
         this.key = keybind.key;
         this.allowGui = keybind.allowGui;
         this.runnable = keybind.runnable;
-        this.cancel = keybind.cancel;
-    }
-
-    public Keybind(InputConstants.Key key, boolean allowGui, boolean cancel, BooleanSupplier runnable) {
-        this.key = key;
-        this.allowGui = allowGui;
-        this.runnable = runnable;
-        this.cancel = cancel;
     }
 
     public Keybind(InputConstants.Key key, boolean allowGui, BooleanSupplier runnable) {
         this.key = key;
         this.allowGui = allowGui;
         this.runnable = runnable;
-        this.cancel = false;
     }
 
     public Keybind(InputConstants.Key key, BooleanSupplier runnable) {
         this.key = key;
         this.allowGui = false;
         this.runnable = runnable;
-        this.cancel = false;
     }
 
-    public Keybind(int key, boolean allowGui, boolean mouse, boolean cancel, BooleanSupplier runnable) {
+    public Keybind(int key, boolean allowGui, boolean mouse, BooleanSupplier runnable) {
         if (mouse) {
             this.key = InputConstants.Type.MOUSE.getOrCreate(key);
         } else {
@@ -54,7 +42,6 @@ public class Keybind {
         }
         this.allowGui = allowGui;
         this.runnable = runnable;
-        this.cancel = cancel;
     }
 
     public Keybind(int key, boolean mouse, BooleanSupplier runnable) {
@@ -66,7 +53,6 @@ public class Keybind {
         }
         this.allowGui = false;
         this.runnable = runnable;
-        this.cancel = false;
     }
 
     /// This probably won't return true on InputEvent!

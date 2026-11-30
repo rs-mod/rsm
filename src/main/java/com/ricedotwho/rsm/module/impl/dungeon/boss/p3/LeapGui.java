@@ -58,18 +58,18 @@ public class LeapGui extends Module {
     private final DefaultGroupSetting numberKeys =  new DefaultGroupSetting("Number Keys", this);
     private final BooleanSetting useNumberKeys = new BooleanSetting("Number keys", true);
 
-    private final KeybindSetting topLeftKey = new KeybindSetting("Top Left", new Keybind(InputConstants.UNKNOWN,true, false, () -> keyLeap(0)));
-    private final KeybindSetting topRightKey = new KeybindSetting("Top Right", new Keybind(InputConstants.UNKNOWN, true, false, () -> keyLeap(1)));
-    private final KeybindSetting bottomLeftKey = new KeybindSetting("Bottom Left", new Keybind(InputConstants.UNKNOWN, true, false, () -> keyLeap(2)));
-    private final KeybindSetting bottomRightKey = new KeybindSetting("Bottom Right", new Keybind(InputConstants.UNKNOWN, true, false, () -> keyLeap(3)));
+    private final KeybindSetting topLeftKey = new KeybindSetting("Top Left", new Keybind(InputConstants.UNKNOWN,true, () -> keyLeap(0)));
+    private final KeybindSetting topRightKey = new KeybindSetting("Top Right", new Keybind(InputConstants.UNKNOWN, true, () -> keyLeap(1)));
+    private final KeybindSetting bottomLeftKey = new KeybindSetting("Bottom Left", new Keybind(InputConstants.UNKNOWN, true, () -> keyLeap(2)));
+    private final KeybindSetting bottomRightKey = new KeybindSetting("Bottom Right", new Keybind(InputConstants.UNKNOWN, true, () -> keyLeap(3)));
 
-    private final KeybindSetting mageKey = new KeybindSetting("Mage Key", new Keybind(InputConstants.UNKNOWN,true, false, () -> keyLeap(DungeonClass.MAGE)));
-    private final KeybindSetting archerKey = new KeybindSetting("Archer Key", new Keybind(InputConstants.UNKNOWN, true, false, () -> keyLeap(DungeonClass.ARCHER)));
-    private final KeybindSetting berserkKey = new KeybindSetting("Berserk Key", new Keybind(InputConstants.UNKNOWN, true, false, () -> keyLeap(DungeonClass.BERSERKER)));
-    private final KeybindSetting tankKey = new KeybindSetting("Tank Key", new Keybind(InputConstants.UNKNOWN, true, false, () -> keyLeap(DungeonClass.TANK)));
-    private final KeybindSetting healerKey = new KeybindSetting("Healer Key", new Keybind(InputConstants.UNKNOWN, true, false, () -> keyLeap(DungeonClass.HEALER)));
+    private final KeybindSetting mageKey = new KeybindSetting("Mage Key", new Keybind(InputConstants.UNKNOWN,true, () -> keyLeap(DungeonClass.MAGE)));
+    private final KeybindSetting archerKey = new KeybindSetting("Archer Key", new Keybind(InputConstants.UNKNOWN, true, () -> keyLeap(DungeonClass.ARCHER)));
+    private final KeybindSetting berserkKey = new KeybindSetting("Berserk Key", new Keybind(InputConstants.UNKNOWN, true, () -> keyLeap(DungeonClass.BERSERKER)));
+    private final KeybindSetting tankKey = new KeybindSetting("Tank Key", new Keybind(InputConstants.UNKNOWN, true, () -> keyLeap(DungeonClass.TANK)));
+    private final KeybindSetting healerKey = new KeybindSetting("Healer Key", new Keybind(InputConstants.UNKNOWN, true, () -> keyLeap(DungeonClass.HEALER)));
 
-    private final KeybindSetting doorKey = new KeybindSetting("Custom Door Key", new Keybind(InputConstants.UNKNOWN, true, false, this::leapToDoor));
+    private final KeybindSetting doorKey = new KeybindSetting("Custom Door Key", new Keybind(InputConstants.UNKNOWN, true, this::leapToDoor));
     private final StringSetting door = new StringSetting("Door", "baananer");
 
     private final DefaultGroupSetting rendering = new DefaultGroupSetting("Rendering", this);

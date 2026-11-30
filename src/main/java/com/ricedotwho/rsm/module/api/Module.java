@@ -51,12 +51,13 @@ public class Module extends ModuleBase {
 
         this.info = this.getClass().getAnnotation(ModuleInfo.class);
         int key = info.defaultKey();
-        boolean allowGui = info.isAllowGui();
+        boolean mouse = info.keyIsMouse();
+        boolean allowGui = info.keyIsAllowGui();
         this.enabled = info.isEnabled();
 
         EventBus.checkSyntax(this);
 
-        this.keybind = new Keybind(key, allowGui, this::onKeyToggle);
+        this.keybind = new Keybind(key, mouse, allowGui, this::onKeyToggle);
 
         if (!this.info.hasKeybind()) return;
         toggleKey = new KeybindSetting("Toggle", keybind, true);

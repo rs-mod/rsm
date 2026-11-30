@@ -9,10 +9,11 @@ public @interface ModuleInfo {
     String id();
     Category category() default Category.OTHER;
     int defaultKey() default -1;
+    boolean keyIsAllowGui() default false;
+    boolean keyIsMouse() default false;
     boolean alwaysDisabled() default false;
     boolean hasKeybind() default false;
     boolean isEnabled() default false;
-    boolean isAllowGui() default false;
     boolean isOverwrite() default false;
     String description() default "";
 }
