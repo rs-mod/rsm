@@ -85,7 +85,7 @@ public class ClientRotationHandler implements CameraRotationProvider, Accessor {
     }
 
     @SubscribeEvent
-    public void onTickEnd(TickEvent.ClientEnd event) {
+    public void onTickEnd(TickEvent.End event) {
         providers.stream().filter(p -> p instanceof DelayClientRotationProvider).forEach(p -> ((DelayClientRotationProvider) p).onTickEnd());
     }
 
