@@ -312,6 +312,7 @@ public class EtherUtils implements Accessor {
         net.minecraft.world.phys.Vec3 viewVector = calculateViewVector(pitch, yaw);
         return fastGetEtherFromOrigin(start, (float) viewVector.x, (float) viewVector.y, (float) viewVector.z, dist, fullOnly);
     }
+
     public Pair<BlockPos, Boolean> getEtherPosFromOrigin(net.minecraft.world.phys.Vec3 origin, float yaw, float pitch, int dist) {
         if (mc.player == null)
             return new Pair<>(null, false);

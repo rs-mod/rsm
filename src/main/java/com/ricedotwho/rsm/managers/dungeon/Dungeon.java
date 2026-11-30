@@ -100,8 +100,8 @@ public class Dungeon {
             "Secret Dye",
             "Candycomb"
     );
-    private final String REDSTONE_KEY_ID = "fed95410-aba1-39df-9b95-1d4f361eb66e";
-    private final String WITHER_ESSENCE_ID = "2865274b-3097-394e-8149-ec629c72d850";
+    public final String REDSTONE_KEY_ID = "fed95410-aba1-39df-9b95-1d4f361eb66e";
+    public final String WITHER_ESSENCE_ID = "2865274b-3097-394e-8149-ec629c72d850";
 
     @SubscribeEvent
     private void onPacket(ChatEvent.Chat event) {
