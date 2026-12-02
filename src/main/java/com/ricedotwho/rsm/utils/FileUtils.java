@@ -1,17 +1,23 @@
 package com.ricedotwho.rsm.utils;
 
+import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.ricedotwho.rsm.core.RSM;
 import com.ricedotwho.rsm.type.Color;
+import com.ricedotwho.rsm.type.Rotation;
 import com.ricedotwho.rsm.type.adapter.OptionalColorAdapter;
 import lombok.Getter;
 import lombok.experimental.UtilityClass;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
+import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 
@@ -23,6 +29,11 @@ public class FileUtils {
     private final Gson pgson = new GsonBuilder().setPrettyPrinting().registerTypeAdapter(Color.class, new OptionalColorAdapter(Color.WHITE.copy())).create();
     @Getter
     private final File FILE_PATH = new File("config");
+
+    public static final Type BLOCK_POS = new TypeToken<BlockPos>() {}.getType();
+    public static final Type VEC3 = new TypeToken<Vec3>() {}.getType();
+    public static final Type ROTATION = new TypeToken<Rotation>() {}.getType();
+    public static final Type AABB = new TypeToken<AABB>() {}.getType();
 
     public File getSaveFileInCategory(String main, String category, String fileName){
         File mainPath = new File(FILE_PATH, main);

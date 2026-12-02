@@ -1,10 +1,8 @@
 package rsm.extensions.com.google.gson.JsonObject;
 
 import com.google.gson.JsonObject;
-import com.google.gson.JsonPrimitive;
 import com.ricedotwho.rsm.type.Rotation;
-import com.ricedotwho.rsm.utils.MathUtils;
-import lombok.val;
+import com.ricedotwho.rsm.utils.FileUtils;
 import manifold.ext.rt.api.Extension;
 import manifold.ext.rt.api.This;
 import net.minecraft.core.BlockPos;
@@ -42,38 +40,28 @@ public class JsonObjectExtensions {
     };
   }
 
-
   public static <T extends Number> void addPropertyWithDefault(@This JsonObject obj, String name, T value, T defaultValue) {
     if (Objects.equals(value, defaultValue)) return;
     obj.addProperty(name, value);
   }
 
   public static void addProperty(@This JsonObject obj, String name, Vec3 vec) {
-    obj.add(name, new JsonPrimitive(vec.x + " " + vec.y + " " + vec.z));
+    obj.addProperty(name, FileUtils.getGson().toJson(vec, FileUtils.VEC3));
   }
 
   public static void addProperty(@This JsonObject obj, String name, Rotation rotation) {
-    obj.add(name, new JsonPrimitive(rotation.getYaw() + " " + rotation.getPitch()));
+    obj.addProperty(name, FileUtils.getGson().toJson(rotation, FileUtils.ROTATION));
   }
 
   public static void addProperty(@This JsonObject obj, String name, AABB aabb) {
-    val string = MathUtils.truncate(aabb.minX, 2) + " " +
-            MathUtils.truncate(aabb.minY, 2) + " " +
-            MathUtils.truncate(aabb.minZ, 2) + " " +
-            MathUtils.truncate(aabb.maxX, 2) + " " +
-            MathUtils.truncate(aabb.maxY, 2) + " " +
-            MathUtils.truncate(aabb.maxZ, 2);
-    obj.add(name, new JsonPrimitive(string));
+    obj.addProperty(name, FileUtils.getGson().toJson(aabb, FileUtils.AABB));
   }
 
   public static void addProperty(@This JsonObject obj, String name, BlockPos blockPos) {
-    obj.addProperty(name, "${blockPos.getX()} ${blockPos.getY()} ${blockPos.getZ()}");
+    obj.addProperty(name, FileUtils.getGson().toJson(blockPos, FileUtils.BLOCK_POS));
   }
-
 
   public static void addProperty(@This JsonObject object, String name, Direction direction) {
     object.addProperty(name, direction.name());
   }
-
-
 }

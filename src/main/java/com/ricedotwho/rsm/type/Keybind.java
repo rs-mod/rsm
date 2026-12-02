@@ -8,7 +8,7 @@ import lombok.Setter;
 import java.util.function.BooleanSupplier;
 
 public class Keybind {
-    @Getter
+    @Setter @Getter
     private boolean allowGui;
     @Getter
     protected InputConstants.Key key;
@@ -85,11 +85,6 @@ public class Keybind {
     public void setKey(InputConstants.Key key) {
         KeybindManager.update(this, key);
         this.key = key;
-    }
-
-    public void setAllowGui(boolean bl) {
-        this.allowGui = bl;
-        KeybindManager.update(this);
     }
 
     public void register() {

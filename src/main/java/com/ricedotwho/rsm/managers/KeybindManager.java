@@ -12,7 +12,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.BooleanSupplier;
 
 import static com.ricedotwho.rsm.type.Accessor.mc;
 
@@ -33,10 +32,6 @@ public class KeybindManager {
         }
     }
 
-    public void register(InputConstants.Key key, BooleanSupplier run, boolean allowGui) {
-        register(new Keybind(key, allowGui, run));
-    }
-
     public boolean isRegistered(Keybind keybind) {
         KeyList list = KEYBINDS.get(keybind.getKey());
         if (list == null) return false;
@@ -44,18 +39,11 @@ public class KeybindManager {
     }
 
     public void update(Keybind keybind, InputConstants.Key newKey) {
+        if (newKey == keybind.getKey()) return;
         KeyList list = KEYBINDS.get(keybind.getKey());
         if (list == null) return;
         if (list.remove(keybind)) {
             KEYBINDS.computeIfAbsent(newKey, _ -> new KeyList()).add(keybind);
-        }
-    }
-
-    public void update(Keybind keybind) {
-        KeyList list = KEYBINDS.get(keybind.getKey());
-        if (list == null) return;
-        if (list.remove(keybind)) {
-            list.add(keybind);
         }
     }
 
