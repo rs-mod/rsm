@@ -47,21 +47,24 @@ public abstract class Gui extends Screen implements AutoCloseable {
             };
         }
 
-        private float getXMultiplier() {
+        private float getXMultiplier(float scale) {
             return switch (this) {
-                case TopLeft , CenterLeft, BottomLeft -> 0f;
-                case TopMiddle, CenterMiddle, BottomMiddle -> -0.5f;
-                case TopRight, CenterRight, BottomRight -> -1f;
+                case TopLeft , CenterLeft, BottomLeft -> 0f * scale;
+                case TopMiddle, CenterMiddle, BottomMiddle -> -0.5f * scale;
+                case TopRight, CenterRight, BottomRight -> -1f * scale;
             };
         }
-        private float getYMultiplier() {
+        private float getYMultiplier(float scale) {
             return switch (this) {
-                case TopLeft, TopMiddle, TopRight -> 0f;
-                case CenterLeft, CenterMiddle, CenterRight -> -0.5f;
-                case BottomLeft, BottomMiddle, BottomRight -> -1f;
+                case TopLeft, TopMiddle, TopRight -> 0f * scale;
+                case CenterLeft, CenterMiddle, CenterRight -> -0.5f * scale;
+                case BottomLeft, BottomMiddle, BottomRight -> -1f * scale;
             };
         }
     }
+
+    @Getter
+    protected float scale = 1.0f;
 
     @Setter
     @Getter
@@ -83,12 +86,9 @@ public abstract class Gui extends Screen implements AutoCloseable {
         var pose = gfx.pose();
         gfx.push();
         pose.scale(1F / mc.getWindow().getGuiScale());
-
-        float width = mc.getWindow().getWidth();
-        float height = mc.getWindow().getHeight();
-
-        frame.calculateLayout(width, height);
+        frame.calculateLayout(mc.getWindow().getWidth(), mc.getWindow().getHeight());
         pose.translate(originX(), originY());
+        pose.scale(scale, scale);
         gfx.push();
         for (UiElement popup : popups) {
             popup.dispatchFrame(gfx, 0f, 0f, this.mouseX(), this.mouseY(), 0f);
@@ -108,12 +108,12 @@ public abstract class Gui extends Screen implements AutoCloseable {
 
     public float originX() {
         float width = mc.getWindow().getWidth();
-        return Math.round(alignment.calculateX(width) + frame.layoutWidth() * alignment.getXMultiplier());
+        return Math.round(alignment.calculateX(width) + frame.layoutWidth() * alignment.getXMultiplier(scale));
     }
 
     public float originY() {
         float height = mc.getWindow().getHeight();
-        return Math.round(alignment.calculateY(height) + frame.layoutHeight() * alignment.getYMultiplier());
+        return Math.round(alignment.calculateY(height) + frame.layoutHeight() * alignment.getYMultiplier(scale));
     }
 
     @Override
@@ -169,15 +169,15 @@ public abstract class Gui extends Screen implements AutoCloseable {
         return super.charTyped(event);
     }
 
-   public float mouseX() {
-      float w = mc.getWindow().getWidth();
-      return (float) mc.mouseHandler.xpos() - alignment.calculateX(w) - frame.layoutWidth() * alignment.getXMultiplier();
-   }
+    public float mouseX() {
+        float w = mc.getWindow().getWidth();
+        return ((float) mc.mouseHandler.xpos() - alignment.calculateX(w) - frame.layoutWidth() * alignment.getXMultiplier(scale)) / scale;
+    }
 
-   public float mouseY() {
-      float h = mc.getWindow().getHeight();
-      return (float) mc.mouseHandler.ypos() - alignment.calculateY(h) - frame.layoutHeight() * alignment.getYMultiplier();
-   }
+    public float mouseY() {
+        float h = mc.getWindow().getHeight();
+        return ((float) mc.mouseHandler.ypos() - alignment.calculateY(h) - frame.layoutHeight() * alignment.getYMultiplier(scale)) / scale;
+    }
 
     private final GuiAlignment alignment;
 

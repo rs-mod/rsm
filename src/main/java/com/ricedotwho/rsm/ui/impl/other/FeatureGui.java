@@ -1,5 +1,6 @@
 package com.ricedotwho.rsm.ui.impl.other;
 
+import com.ricedotwho.rsm.core.UniversalSettings;
 import com.ricedotwho.rsm.ui.api.*;
 import com.ricedotwho.rsm.ui.impl.clickgui.ClickGui;
 import com.ricedotwho.rsm.ui.impl.nodes.RectangleNode;
@@ -82,5 +83,10 @@ public abstract class FeatureGui extends Gui {
         topBar.addChild(title);
         topBar.addChild(stroke);
         frame.addChild(topBar);
+    }
+
+    @Override
+    public void added() {
+        this.scale = UniversalSettings.getGuiScale().getValue();
     }
 }

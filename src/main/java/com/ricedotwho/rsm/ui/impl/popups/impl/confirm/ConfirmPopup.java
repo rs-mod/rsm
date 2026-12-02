@@ -142,10 +142,10 @@ public class ConfirmPopup extends Popup {
 
         instance.description.setText(description);
         instance.animation.attemptStart();
-        instance.setLeft(-gui.originX());
-        instance.setTop(-gui.originY());
-        instance.setWidth(width);
-        instance.setHeight(height);
+        instance.setLeft(-gui.originX() / gui.getScale());
+        instance.setTop(-gui.originY() / gui.getScale());
+        instance.setWidth(width / gui.getScale());
+        instance.setHeight(height / gui.getScale());
         instance.confirmButton.setRunnable(action);
         instance.setVisible(true);
     }

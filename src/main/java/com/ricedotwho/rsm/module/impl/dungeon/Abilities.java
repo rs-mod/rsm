@@ -14,7 +14,7 @@ import com.ricedotwho.rsm.type.Keybind;
 import lombok.Getter;
 
 @Getter
-@ModuleInfo(aliases = "Abilities", id = "Abilities", category = Category.DUNGEONS)
+@ModuleInfo(aliases = "Abilities", id = "abilities", category = Category.DUNGEONS)
 public class Abilities extends Module {
     @SuppressWarnings("unused, FieldMayBeFinal")
     private static Abilities instance = new Abilities();

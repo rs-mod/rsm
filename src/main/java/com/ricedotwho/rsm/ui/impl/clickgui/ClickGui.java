@@ -1,5 +1,6 @@
 package com.ricedotwho.rsm.ui.impl.clickgui;
 
+import com.ricedotwho.rsm.core.UniversalSettings;
 import com.ricedotwho.rsm.module.api.Category;
 import com.ricedotwho.rsm.module.api.ModuleManager;
 import com.ricedotwho.rsm.ui.api.Gui;
@@ -182,6 +183,11 @@ public final class ClickGui extends Gui {
         super.onClose();
         SideBar.searchPrompt[0] = "";
         moduleManager.saveModules();
+    }
+
+    @Override
+    public void added() {
+        this.scale = UniversalSettings.getGuiScale().getValue();
     }
 
     public void refreshModules() {

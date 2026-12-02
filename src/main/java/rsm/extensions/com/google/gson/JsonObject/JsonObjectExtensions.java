@@ -1,7 +1,6 @@
 package rsm.extensions.com.google.gson.JsonObject;
 
 import com.google.gson.JsonObject;
-import com.ricedotwho.rsm.type.Rotation;
 import com.ricedotwho.rsm.utils.FileUtils;
 import manifold.ext.rt.api.Extension;
 import manifold.ext.rt.api.This;
@@ -46,11 +45,11 @@ public class JsonObjectExtensions {
   }
 
   public static void addProperty(@This JsonObject obj, String name, Vec3 vec) {
-    obj.addProperty(name, FileUtils.getGson().toJson(vec, FileUtils.VEC3));
+    obj.add(name, FileUtils.getGson().toJsonTree(vec));
   }
 
-  public static void addProperty(@This JsonObject obj, String name, Rotation rotation) {
-    obj.addProperty(name, FileUtils.getGson().toJson(rotation, FileUtils.ROTATION));
+  public static void addProperty(@This JsonObject obj, String name, Enum<?> e) {
+    obj.addProperty(name, e.name());
   }
 
   public static void addProperty(@This JsonObject obj, String name, AABB aabb) {
@@ -58,7 +57,7 @@ public class JsonObjectExtensions {
   }
 
   public static void addProperty(@This JsonObject obj, String name, BlockPos blockPos) {
-    obj.addProperty(name, FileUtils.getGson().toJson(blockPos, FileUtils.BLOCK_POS));
+    obj.add(name, FileUtils.getGson().toJsonTree(blockPos));
   }
 
   public static void addProperty(@This JsonObject object, String name, Direction direction) {

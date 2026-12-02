@@ -38,6 +38,7 @@ public class UniversalSettings {
     @Getter private final BooleanSetting openAnimation = new BooleanSetting("Open Animation", true);
     @Getter private final BooleanSetting interpolateCamera = new BooleanSetting("Interpolate Camera", true);
     @Getter private final BooleanSetting capes = new BooleanSetting("Show capes", true);
+    @Getter private final NumberSetting<Float> guiScale = new NumberSetting<>("Gui Scale", 0.25F, 3F, 1F, 0.05F);
 
     private final KeybindSetting openGui = new KeybindSetting("Open GUI", new Keybind(InputConstants.KEY_RALT, false, () -> {
         assert mc.player != null;
@@ -79,7 +80,7 @@ public class UniversalSettings {
     //I need to do this on the first tick to initialize the Palette when the thread has GL capabilities
     private void onFirstTick() {
         try {
-            general.add(commandPrefix, toggleContainerInput, openAnimation, interpolateCamera, capes, openGui, editGui);
+            general.add(commandPrefix, toggleContainerInput, openAnimation, interpolateCamera, capes, guiScale, openGui, editGui);
             openGui.getValue().register();
 
             backdrop.setValue(Palette.backdrop);

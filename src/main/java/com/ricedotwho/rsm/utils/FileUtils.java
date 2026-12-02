@@ -5,7 +5,6 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.ricedotwho.rsm.core.RSM;
 import com.ricedotwho.rsm.type.Color;
-import com.ricedotwho.rsm.type.Rotation;
 import com.ricedotwho.rsm.type.adapter.OptionalColorAdapter;
 import lombok.Getter;
 import lombok.experimental.UtilityClass;
@@ -32,7 +31,6 @@ public class FileUtils {
 
     public static final Type BLOCK_POS = new TypeToken<BlockPos>() {}.getType();
     public static final Type VEC3 = new TypeToken<Vec3>() {}.getType();
-    public static final Type ROTATION = new TypeToken<Rotation>() {}.getType();
     public static final Type AABB = new TypeToken<AABB>() {}.getType();
 
     public File getSaveFileInCategory(String main, String category, String fileName){
