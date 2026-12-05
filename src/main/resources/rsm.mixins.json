@@ -27,6 +27,7 @@
     "MixinAvatarRenderer",
     "MixinBlockStateModelSet",
     "MixinCamera",
+    "MixinCameraType",
     "MixinCapeLayer",
     "MixinChatComponent",
     "MixinClientLevel",
