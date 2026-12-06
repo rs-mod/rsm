@@ -95,22 +95,16 @@ public class SubModule<T extends Module> extends ModuleBase {
 
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
-
+        syncRegistrationState();
         if (enabled) {
             if (mc.player != null) {
                 onEnable();
             }
-            EventBus.register(this);
-            this.settings.stream().filter(s -> s instanceof KeybindSetting k && !k.isPersistent()).map(s -> (KeybindSetting) s).forEach(s -> s.getValue().register());
-            RSM.getInstance().getModuleManager().onRegister(this);
         } else {
             if (mc.player != null) {
                 onDisable();
                 reset();
             }
-            EventBus.unregister(this);
-            this.settings.stream().filter(s -> s instanceof KeybindSetting k && !k.isPersistent()).map(s -> (KeybindSetting) s).forEach(s -> s.getValue().unregister());
-            RSM.getInstance().getModuleManager().onUnregister(this);
         }
     }
 
@@ -137,19 +131,25 @@ public class SubModule<T extends Module> extends ModuleBase {
 
     }
 
-    public void onModuleToggled(boolean state) {
-        if (state && (this.enabled || this.info.alwaysDisabled())) {
-            if (keybind != null) keybind.register();
-            EventBus.register(this);
-            this.settings.stream().filter(s -> s instanceof KeybindSetting k && !k.isPersistent()).map(s -> (KeybindSetting) s).forEach(s -> s.getValue().register());
-            RSM.getInstance().getModuleManager().onRegister(this);
-        } else {
-            if (keybind != null) keybind.unregister();
-            reset();
+    private boolean isRegistered = false;
+    public void syncRegistrationState() {
+        if (isRegistered && (!enabled() || !this.module.enabled)) {
             EventBus.unregister(this);
+            isRegistered = false;
             this.settings.stream().filter(s -> s instanceof KeybindSetting k && !k.isPersistent()).map(s -> (KeybindSetting) s).forEach(s -> s.getValue().unregister());
             RSM.getInstance().getModuleManager().onUnregister(this);
+            return;
         }
+        if (!isRegistered && enabled() && this.module.enabled) {
+            EventBus.register(this);
+            isRegistered = true;
+            this.settings.stream().filter(s -> s instanceof KeybindSetting k && !k.isPersistent()).map(s -> (KeybindSetting) s).forEach(s -> s.getValue().register());
+            RSM.getInstance().getModuleManager().onRegister(this);
+        }
+    }
+
+    private boolean enabled() {
+        return this.enabled || this.info.alwaysDisabled();
     }
 
     @ApiStatus.Internal

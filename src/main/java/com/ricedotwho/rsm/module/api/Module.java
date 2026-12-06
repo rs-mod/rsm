@@ -114,7 +114,7 @@ public class Module extends ModuleBase {
 
             if (dupe.isPresent()) {
                 groupSettings.remove(dupe.get());
-                dupe.get().getValue().onModuleToggled(false);
+                dupe.get().getValue().syncRegistrationState();
 
                 g.add(dupe.get().getValue().getSettings());
             }
@@ -178,7 +178,7 @@ public class Module extends ModuleBase {
             if (mc.player != null) onEnable();
 
             syncRegistrationState();
-            this.groupSettings.forEach(s -> s.getValue().onModuleToggled(true));
+            this.groupSettings.forEach(s -> s.getValue().syncRegistrationState());
             return;
         }
 
@@ -187,7 +187,7 @@ public class Module extends ModuleBase {
             reset();
         }
         syncRegistrationState();
-        this.groupSettings.forEach(s -> s.getValue().onModuleToggled(false));
+        this.groupSettings.forEach(s -> s.getValue().syncRegistrationState());
     }
 
     public void toggle() {
@@ -301,7 +301,7 @@ public class Module extends ModuleBase {
             // ignored
         }
 
-        sub.onModuleToggled(enabled);
+        sub.syncRegistrationState();
 
         JsonArray groupSettingsArr = group.getAsJsonArray("settings");
         for (JsonElement settingElement : groupSettingsArr) {

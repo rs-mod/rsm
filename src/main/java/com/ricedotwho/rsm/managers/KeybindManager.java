@@ -6,6 +6,7 @@ import com.ricedotwho.rsm.event.api.SubscribeEvent;
 import com.ricedotwho.rsm.event.impl.client.KeyInputEvent;
 import com.ricedotwho.rsm.event.impl.client.MouseInputEvent;
 import com.ricedotwho.rsm.type.Keybind;
+import com.ricedotwho.rsm.utils.ChatUtils;
 import lombok.experimental.UtilityClass;
 
 import java.util.ArrayList;
@@ -22,6 +23,10 @@ public class KeybindManager {
     private final Map<InputConstants.Key, KeyList> KEYBINDS = new HashMap<>();
 
     public void register(Keybind keybind) {
+        if (isRegistered(keybind)) {
+            ChatUtils.chat("Tried to register a keybind thats already registered!");
+            return;
+        }
         KEYBINDS.computeIfAbsent(keybind.getKey(), _ -> new KeyList()).add(keybind);
     }
 
@@ -35,7 +40,7 @@ public class KeybindManager {
     public boolean isRegistered(Keybind keybind) {
         KeyList list = KEYBINDS.get(keybind.getKey());
         if (list == null) return false;
-        return list.containsAny(keybind);
+        return list.contains(keybind);
     }
 
     public void update(Keybind keybind, InputConstants.Key newKey) {
@@ -75,7 +80,7 @@ public class KeybindManager {
             return this.keybinds.remove(keybind);
         }
 
-        private boolean containsAny(Keybind keybind) {
+        private boolean contains(Keybind keybind) {
             return this.keybinds.contains(keybind);
         }
 

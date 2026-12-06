@@ -14,7 +14,7 @@ public class KeybindSetting extends Setting<Keybind> {
     private final boolean persistent;
 
     public KeybindSetting(String name, Keybind key, boolean persistent = false, String description = "") {
-        super(name, description, new Keybind(key));
+        super(name, description, key);
         this.value = key;
         this.persistent = persistent;
     }
