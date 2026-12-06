@@ -1,6 +1,7 @@
 package rsm.extensions.com.google.gson.JsonElement;
 
 import com.google.gson.JsonElement;
+import com.ricedotwho.rsm.type.Rotation;
 import com.ricedotwho.rsm.utils.FileUtils;
 import manifold.ext.rt.api.Extension;
 import manifold.ext.rt.api.This;
@@ -19,6 +20,10 @@ public class JsonElementExtension {
 
   public static Vec3 getAsVec3(@This JsonElement element) {
     return FileUtils.getGson().fromJson(element, FileUtils.VEC3);
+  }
+
+  public static Rotation getAsRotation(@This JsonElement element) {
+    return FileUtils.getGson().fromJson(element, FileUtils.ROTATION);
   }
 
   public static <T extends Enum<T>> T getAsEnum(@This JsonElement element, Class<T> clazz) throws IllegalArgumentException {

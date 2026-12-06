@@ -4,6 +4,7 @@ import com.ricedotwho.rsm.core.Init;
 import com.ricedotwho.rsm.type.Accessor;
 import com.ricedotwho.rsm.type.MutablePos;
 import com.ricedotwho.rsm.type.Pair;
+import com.ricedotwho.rsm.type.Rotation;
 import lombok.experimental.UtilityClass;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -27,8 +28,7 @@ import java.util.*;
 @UtilityClass
 public class EtherUtils implements Accessor {
     public final double STAND_EYE_HEIGHT = 1.6200000047683716;
-    public final double SNEAK_EYE_HEIGHT = 1.27; // Change to 1.27d when update to 1.21.10
-    public final double SNEAK_HEIGHT_INVERTED = 0.0800000429153443;
+    public final double SNEAK_EYE_HEIGHT = 1.27;
     public final double DEGREES_TO_RADIAN = Math.PI / 180.0;
     public final double EPSILON = 0.001f;
 
@@ -109,35 +109,34 @@ public class EtherUtils implements Accessor {
         });
     }
 
-    public float[] getYawAndPitch(double dx, double dy, double dz) {
+    public Rotation getYawAndPitch(double dx, double dy, double dz) {
         double horizontalDistance = Math.sqrt(dx * dx + dz * dz);
 
         double yaw = Math.toDegrees(Math.atan2(-dx, dz));
         double pitch = -Math.toDegrees(Math.atan2(dy, horizontalDistance));
 
         double normalizedYaw = yaw < -180 ? yaw + 360 : yaw;
-
-        return new float[] { (float) normalizedYaw, (float) pitch };
+        return new Rotation((float) pitch, (float) normalizedYaw);
     }
 
-    public float[] getYawAndPitch(net.minecraft.world.phys.Vec3 vec3, boolean sneaking, LocalPlayer playerSP, boolean doY) {
+    public Rotation getYawAndPitch(Vec3 vec3, boolean sneaking, LocalPlayer playerSP, boolean doY) {
         double dx = vec3.x - playerSP.getX();
         double dy = !doY ? 0 : (vec3.y - (playerSP.getY() + getEyeHeight(sneaking ? Pose.CROUCHING : Pose.STANDING)));
         double dz = vec3.z - playerSP.getZ();
         return getYawAndPitch(dx, dy, dz);
     }
 
-    public BlockPos fastGetEtherFromOrigin(net.minecraft.world.phys.Vec3 start, float yaw, float pitch, int dist) {
+    public BlockPos fastGetEtherFromOrigin(Vec3 start, float yaw, float pitch, int dist) {
         return fastGetEtherFromOrigin(start, yaw, pitch, dist, false);
     }
 
-    public static net.minecraft.world.phys.Vec3 fastGetEtherFromOriginVec(net.minecraft.world.phys.Vec3 start, float dirX, float dirY, float dirZ, int dist, boolean topFullOnly, BlockPos.MutableBlockPos blockRet) {
+    public static Vec3 fastGetEtherFromOriginVec(Vec3 start, float dirX, float dirY, float dirZ, int dist, boolean topFullOnly, BlockPos.MutableBlockPos blockRet) {
         if (Minecraft.getInstance().level == null) {
             return null;
         } else {
-            net.minecraft.world.phys.Vec3 direction = new net.minecraft.world.phys.Vec3(dirX * (float)dist, dirY * (float)dist, dirZ * (float)dist);
+            Vec3 direction = new Vec3(dirX * (float)dist, dirY * (float)dist, dirZ * (float)dist);
             ClientLevel world = Minecraft.getInstance().level;
-            net.minecraft.world.phys.Vec3 end = start.add(direction);
+            Vec3 end = start.add(direction);
             int[] step = new int[3];
             for(int i = 0; i < 3; ++i) {
                 step[i] = (int)Math.signum(getCoord(direction, i));
@@ -214,12 +213,12 @@ public class EtherUtils implements Accessor {
         return shape.bounds().maxY >= 1.0 - 1.0E-5;
     }
 
-    public BlockPos fastGetEtherFromOrigin(net.minecraft.world.phys.Vec3 start, float dirX, float dirY, float dirZ, int dist, boolean fullOnly) {
+    public BlockPos fastGetEtherFromOrigin(Vec3 start, float dirX, float dirY, float dirZ, int dist, boolean fullOnly) {
         if (Minecraft.getInstance().level == null) return null;
-        net.minecraft.world.phys.Vec3 direction = new net.minecraft.world.phys.Vec3(dirX * dist, dirY * dist, dirZ * dist);
+        Vec3 direction = new Vec3(dirX * dist, dirY * dist, dirZ * dist);
         ClientLevel world = Minecraft.getInstance().level;
 
-        net.minecraft.world.phys.Vec3 end = start.add(direction);
+        Vec3 end = start.add(direction);
 
         int[] step = new int[3];
         for (int i = 0; i < 3; i++) {
@@ -308,27 +307,27 @@ public class EtherUtils implements Accessor {
         return null;
     }
 
-    public BlockPos fastGetEtherFromOrigin(net.minecraft.world.phys.Vec3 start, float yaw, float pitch, int dist, boolean fullOnly) {
-        net.minecraft.world.phys.Vec3 viewVector = calculateViewVector(pitch, yaw);
+    public BlockPos fastGetEtherFromOrigin(Vec3 start, float yaw, float pitch, int dist, boolean fullOnly) {
+        Vec3 viewVector = calculateViewVector(pitch, yaw);
         return fastGetEtherFromOrigin(start, (float) viewVector.x, (float) viewVector.y, (float) viewVector.z, dist, fullOnly);
     }
 
-    public Pair<BlockPos, Boolean> getEtherPosFromOrigin(net.minecraft.world.phys.Vec3 origin, float yaw, float pitch, int dist) {
+    public Pair<BlockPos, Boolean> getEtherPosFromOrigin(Vec3 origin, float yaw, float pitch, int dist) {
         if (mc.player == null)
             return new Pair<>(null, false);
 
-        net.minecraft.world.phys.Vec3 endVec3 = mc.player.calculateViewVector(pitch, yaw).scale(dist).add(origin);
+        Vec3 endVec3 = mc.player.calculateViewVector(pitch, yaw).scale(dist).add(origin);
         return traverseVoxels(origin, endVec3);
     }
 
-    public Pair<BlockPos, Boolean> getEtherPosFromOrigin(net.minecraft.world.phys.Vec3 origin, int distance) {
+    public Pair<BlockPos, Boolean> getEtherPosFromOrigin(Vec3 origin, int distance) {
         if (mc.player == null)
             return new Pair<>(null, false);
 
-        net.minecraft.world.phys.Vec3 endVec3 = mc.player.getLookAngle().scale(distance).add(origin);
+        Vec3 endVec3 = mc.player.getLookAngle().scale(distance).add(origin);
         return traverseVoxels(origin, endVec3);
     }
-    private double getCoord(net.minecraft.world.phys.Vec3 vec, int i) {
+    private double getCoord(Vec3 vec, int i) {
         return switch (i) {
             case 0 -> vec.x;
             case 1 -> vec.y;
@@ -337,14 +336,14 @@ public class EtherUtils implements Accessor {
         };
     }
 
-    public static net.minecraft.world.phys.Vec3 calculateViewVector(final float xRot, final float yRot) {
+    public static Vec3 calculateViewVector(final float xRot, final float yRot) {
         float realXRot = xRot * ((float)Math.PI / 180F);
         float realYRot = -yRot * ((float)Math.PI / 180F);
         float yCos = Mth.cos(realYRot);
         float ySin = Mth.sin(realYRot);
         float xCos = Mth.cos(realXRot);
         float xSin = Mth.sin(realXRot);
-        return new net.minecraft.world.phys.Vec3((ySin * xCos), (-xSin), (yCos * xCos));
+        return new Vec3((ySin * xCos), (-xSin), (yCos * xCos));
     }
 
     // is air // 0b00
@@ -359,12 +358,12 @@ public class EtherUtils implements Accessor {
         return 0b01;
     }
 
-    public Pair<BlockPos, Boolean> traverseVoxels(net.minecraft.world.phys.Vec3 start, net.minecraft.world.phys.Vec3 end) {
+    public Pair<BlockPos, Boolean> traverseVoxels(Vec3 start, Vec3 end) {
         if (mc.level == null)
             return new Pair<>(null, false);
         ClientLevel world = mc.level;
 
-        net.minecraft.world.phys.Vec3 direction = end.subtract(start);
+        Vec3 direction = end.subtract(start);
 
         int[] step = new int[3];
         for (int i = 0; i < 3; i++) {
@@ -481,7 +480,7 @@ public class EtherUtils implements Accessor {
         return validEtherwarpSpaceIds.get(headBlockId) && !invalidEtherwarpSpaceIds.get(headBlockId);
     }
 
-    public net.minecraft.world.phys.Vec3 rayTraceBlock(int maxDistance, float yaw, float pitch, net.minecraft.world.phys.Vec3 playerEyeVec3) {
+    public Vec3 rayTraceBlock(int maxDistance, float yaw, float pitch, Vec3 playerEyeVec3) {
         double roundedYaw = round(yaw) * DEGREES_TO_RADIAN;
         double roundedPitch = round(pitch) * DEGREES_TO_RADIAN;
 
@@ -507,7 +506,7 @@ public class EtherUtils implements Accessor {
         double tMaxZ = (dz < 0 ? playerEyeVec3.z() - z : z + 1 - playerEyeVec3.z()) * tDeltaZ;
 
         if (!isAir(new BlockPos(x, y, z))) {
-            return new net.minecraft.world.phys.Vec3(playerEyeVec3.x(), playerEyeVec3.y(), playerEyeVec3.z());
+            return new Vec3(playerEyeVec3.x(), playerEyeVec3.y(), playerEyeVec3.z());
         }
 
         int i = 0;
@@ -532,7 +531,7 @@ public class EtherUtils implements Accessor {
             }
 
             if (!isAir(new BlockPos(x, y, z))) {
-                return new net.minecraft.world.phys.Vec3(hitX, hitY, hitZ);
+                return new Vec3(hitX, hitY, hitZ);
             }
         }
 
