@@ -257,7 +257,7 @@ public abstract class UiElement implements AutoCloseable {
     private boolean interactable = true;
 
     public abstract long getYogaNode();
-    protected abstract ArrayList<UiElement> getChildren();
+    public abstract ArrayList<UiElement> getChildren();
 
     public final int getChildrenSize() {
         return getChildren().size();
@@ -265,7 +265,9 @@ public abstract class UiElement implements AutoCloseable {
 
     public final UiElement removeLastChild() {
         val child = getChildren().getLast();
+        Yoga.YGNodeRemoveChild(this.getYogaNode(), child.getYogaNode());
         getChildren().remove(child);
+        this.removeDebugEntry(child);
         return child;
     }
 
@@ -275,7 +277,9 @@ public abstract class UiElement implements AutoCloseable {
 
     public final UiElement removeChildAt(int index) {
         val child = getChildren().get(index);
+        Yoga.YGNodeRemoveChild(this.getYogaNode(), child.getYogaNode());
         getChildren().remove(child);
+        this.removeDebugEntry(child);
         return child;
     }
 

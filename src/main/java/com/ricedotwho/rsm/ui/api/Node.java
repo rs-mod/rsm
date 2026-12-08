@@ -31,7 +31,7 @@ public class Node extends UiElement {
 
 
     @Override
-    protected ArrayList<UiElement> getChildren() {
+    public ArrayList<UiElement> getChildren() {
         return children;
     }
 

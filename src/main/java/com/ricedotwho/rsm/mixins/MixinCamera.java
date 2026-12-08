@@ -1,75 +1,42 @@
 package com.ricedotwho.rsm.mixins;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.ricedotwho.rsm.event.impl.render.CameraSetupEvent;
-import com.ricedotwho.rsm.managers.camera.CameraHandler;
-import com.ricedotwho.rsm.module.impl.player.CrouchSpeed;
+import com.ricedotwho.rsm.module.impl.movement.Ether;
 import net.minecraft.client.Camera;
-import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.ModifyArgs;
+import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 @Mixin(value = Camera.class)
 public abstract class MixinCamera {
 
-    @Shadow
-    protected abstract void setRotation(float yRot, float xRot);
+    @Shadow private @Nullable Entity entity;
 
-    @Shadow
-    protected abstract void setPosition(Vec3 position);
+    @Shadow @Final private Minecraft minecraft;
 
-    @Shadow
-    private Vec3 position;
-
-    @Shadow
-    private float yRot;
-
-    @Shadow
-    private float xRot;
-
-    @Shadow
-    private float eyeHeightOld;
-
-    @Shadow
-    private float eyeHeight;
-
-    @Shadow
-    private Entity entity;
-
-    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/attribute/EnvironmentAttributeProbe;tick(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/Vec3;)V", shift = At.Shift.BEFORE))
-    public void rsm$modifyCrouchSpeed(CallbackInfo ci) {
-        Float factor = CrouchSpeed.getFactor();
-        if (factor == null) return;
-        this.eyeHeight = this.eyeHeightOld + ((this.entity.getEyeHeight() - this.eyeHeightOld) * factor);
+    @ModifyArg(method = "alignWithEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;setPosition(Lnet/minecraft/world/phys/Vec3;)V"), index = 0)
+    private Vec3 edc$modifyPosition(Vec3 pos) {
+        if (Ether.getInstance().shouldOverridePosition() && this.entity == this.minecraft.player) {
+            var vec3 = Ether.getInstance().getCameraPosition();
+            if (vec3 == null) return pos;
+            return vec3;
+        }
+        return pos;
     }
 
-    @Inject(method = "update", at = @At("HEAD"))
-    private void rsm$postStart(DeltaTracker deltaTracker, CallbackInfo ci) {
-        new CameraSetupEvent().post();
+    @ModifyArgs(method = "alignWithEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;setPosition(DDD)V"))
+    private void edc$modifyPosition(Args args) {
+        if (Ether.getInstance().shouldOverridePosition() && this.entity == this.minecraft.player) {
+            var pos = Ether.getInstance().getCameraPosition();
+            if (pos == null) return;
+            args.setAll(pos.x, pos.y, pos.z);
+        }
     }
-
-    @Inject(method = "alignWithEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;setRotation(FF)V", shift = At.Shift.AFTER, ordinal = 0)) //inject after incase other mod redirects
-    private void rsm$spoofRotation(float partialTicks, CallbackInfo ci) {
-        this.setRotation(CameraHandler.getYaw(this.yRot), CameraHandler.getPitch(this.xRot));
-    }
-    @Inject(method = "alignWithEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;setRotation(FF)V", shift = At.Shift.AFTER, ordinal = 1)) //inject after incase other mod redirects
-    private void rsm$spoofRotation1(float partialTicks, CallbackInfo ci) {
-        this.setRotation(CameraHandler.getYaw(this.yRot), CameraHandler.getPitch(this.xRot));
-    }
-
-    @Inject(method = "alignWithEntity", at = @At("TAIL"))
-    private void rsm$spoofPosition(float partialTicks, CallbackInfo ci) {
-        this.setPosition(CameraHandler.getPos(new Vec3(this.position.x, this.position.y, this.position.z), partialTicks, this.eyeHeightOld, this.eyeHeight));
-    }
-
-    @ModifyExpressionValue(method = "alignWithEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/CameraType;isMirrored()Z"))
-    private boolean rsm$noMirrorIfCustomPos(boolean original) {
-        return original && !CameraHandler.hasPosition();
-    }
-
 }

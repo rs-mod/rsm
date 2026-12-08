@@ -13,8 +13,6 @@ import com.ricedotwho.rsm.location.Floor;
 import com.ricedotwho.rsm.location.Location;
 import com.ricedotwho.rsm.managers.EventDispatcher;
 import com.ricedotwho.rsm.managers.SbStatTracker;
-import com.ricedotwho.rsm.managers.camera.CameraHandler;
-import com.ricedotwho.rsm.managers.camera.CameraPositionProvider;
 import com.ricedotwho.rsm.managers.dungeon.Dungeon;
 import com.ricedotwho.rsm.managers.dungeon.map.DungeonInfo;
 import com.ricedotwho.rsm.managers.dungeon.map.RoomType;
@@ -58,7 +56,7 @@ import java.util.Set;
 
 @Getter
 @ModuleInfo(aliases = "Ether", id = "ether", category = Category.MOVEMENT)
-public class Ether extends Module implements CameraPositionProvider {
+public class Ether extends Module {
     @Getter
     private final static Ether instance = new Ether();
     private final BooleanSetting singleplayerEw = new BooleanSetting("Singleplayer", false);
@@ -80,7 +78,6 @@ public class Ether extends Module implements CameraPositionProvider {
     private final NumberSetting<Integer> timeout = new NumberSetting<>("Timeout", 0, 20, 5, 1, "t");
     private final BooleanSetting zpew = new BooleanSetting("Etherwarp", false);
     private final BooleanSetting zptp = new BooleanSetting("Teleport (Bad)", false);
-    private final BooleanSetting zpInteract = new BooleanSetting("Zero Ping Interact (UAYOR)", false);
     private final BooleanSetting assumeCancelInteract = new BooleanSetting("Assume Cancel Interact", false);
     @Getter
     private final SaveSetting<Set<String>> ignoredRooms = new SaveSetting<>("Ignored rooms", "dungeon/zpew", "default.json", HashSet::new, new TypeToken<@NotNull Set<String>>() {}.getType(), true);
@@ -126,7 +123,6 @@ public class Ether extends Module implements CameraPositionProvider {
         zpewGroup.add(
                 zpew,
                 zptp,
-                zpInteract,
                 assumeCancelInteract,
                 ignoredRooms,
                 ewMana,
@@ -260,7 +256,6 @@ public class Ether extends Module implements CameraPositionProvider {
             if (etherwarpSound.getValue() && zeroPingSound.getValue()) playEtherwarpSound();
             if (zpewGroup.getValue().isEnabled() && zpew.getValue()) {
                 add(ether.getFirst().toVec3().add(0.5d, 1.05d, 0.5d));
-                CameraHandler.registerProvider(this);
             }
         } else if (!sneaking && zptp.getValue() && zpewGroup.getValue().isEnabled()) {
             long now = System.currentTimeMillis();
@@ -280,7 +275,6 @@ public class Ether extends Module implements CameraPositionProvider {
             if (isSameTeleportDestination(target, currentVec3)) {
                 return;
             }
-            CameraHandler.registerProvider(this);
             add(target);
             if (wimp) {
                 lastWIMP = now;
@@ -407,73 +401,13 @@ public class Ether extends Module implements CameraPositionProvider {
         return (instance.assumeCancelInteract.getValue() || CancelInteract.getInstance().isEnabled() ? CancelInteract.WHITELIST : ignored).stream().anyMatch(c -> c.isInstance(block));
     }
 
-    @Override
     public boolean shouldOverridePosition() {
         return this.isEnabled() && !this.zpewSent.isEmpty() && zpewGroup.getValue().isEnabled();
     }
 
-    @Override
-    public boolean shouldOverrideHitPos() {
-        return this.isEnabled()
-                && !this.zpewSent.isEmpty()
-                && zpewGroup.getValue().isEnabled()
-                && this.zpInteract.getValue()
-                && !shouldBlockZeroPingInteract();
-    }
-
-    private boolean shouldBlockZeroPingInteract() {
-        if (mc.player == null || mc.level == null) return false;
-
-        ItemStack held = mc.player.getMainHandItem();
-        if (!isCaseFromTpRange(held)) return false;
-
-        if (mc.hitResult instanceof BlockHitResult blockHitResult) {
-            return !mc.level.getBlockState(blockHitResult.getBlockPos()).isAir();
-        }
-
-        return false;
-    }
-
-    private boolean isCaseFromTpRange(ItemStack item) {
-        return switch (ItemUtils.getID(item)) {
-            case "ASPECT_OF_THE_END",
-                 "ASPECT_OF_THE_VOID",
-                 "ASPECT_OF_THE_LEECH_1",
-                 "ASPECT_OF_THE_LEECH_2",
-                 "ASPECT_OF_THE_LEECH_3",
-                 "NECRON_BLADE",
-                 "SCYLLA",
-                 "HYPERION",
-                 "VALKYRIE",
-                 "ASTRAEA" -> true;
-            case null, default -> false;
-        };
-    }
-
-    @Override
-    public boolean shouldOverrideHitRot() {
-        return false;
-    }
-
-    @Override
-    public boolean shouldBlockKeyboardMovement() {
-        return false;
-    }
-
-    @Override
     public Vec3 getCameraPosition() {
         if (mc.player == null) return null;
         return this.zpewSent.isEmpty() ? null : this.zpewSent.last().getFirst();
-    }
-
-    @Override
-    public Vec3 getPosForHit() {
-        return this.getCameraPosition();
-    }
-
-    @Override
-    public Vec3 getRotForHit() {
-        return Vec3.ZERO;
     }
 
     enum Type {

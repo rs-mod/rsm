@@ -27,7 +27,7 @@ public abstract class Widget extends UiElement {
     }
 
     @Override
-    protected ArrayList<UiElement> getChildren() {
+    public ArrayList<UiElement> getChildren() {
         return node.getChildren();
     }
 

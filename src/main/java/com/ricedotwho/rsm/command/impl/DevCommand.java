@@ -8,7 +8,6 @@ import com.ricedotwho.rsm.core.RSM;
 import com.ricedotwho.rsm.core.UniversalSettings;
 import com.ricedotwho.rsm.location.Location;
 import com.ricedotwho.rsm.managers.SbStatTracker;
-import com.ricedotwho.rsm.managers.camera.CameraHandler;
 import com.ricedotwho.rsm.managers.dungeon.Dungeon;
 import com.ricedotwho.rsm.managers.dungeon.map.DungeonScanner;
 import com.ricedotwho.rsm.managers.dungeon.map.UniqueRoom;
@@ -172,12 +171,6 @@ public class DevCommand extends Command {
                 .then(literal("stats")
                         .executes(_ -> {
                             ChatUtils.chat("Stats: {}", SbStatTracker.getStats());
-                            return 1;
-                        })
-                )
-                .then(literal("campos")
-                        .executes(_ -> {
-                            ChatUtils.chat("CameraPos: {}", CameraHandler.getCameraPos());
                             return 1;
                         })
                 )
