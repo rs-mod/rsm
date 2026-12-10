@@ -20,6 +20,7 @@ import net.hypixel.modapi.HypixelModAPI;
 import net.hypixel.modapi.packet.impl.clientbound.event.ClientboundLocationPacket;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.protocol.game.ClientboundSetPlayerTeamPacket;
+import net.minecraft.network.protocol.game.ClientboundSetScorePacket;
 
 import java.util.regex.Pattern;
 
@@ -93,6 +94,20 @@ public class Location {
         if (UniversalSettings.getForceF7().getValue()) return Floor.F7;
         if (mc.hasSingleplayerServer() || isForceSkyblock() && !inSkyblock) return Floor.F7;
         return floor;
+    }
+
+    // oops
+    @SubscribeEvent
+    private void onSetScore(PacketEvent.MainReceivePre event, ClientboundSetScorePacket packet) {
+        if (!inSkyblock) return;
+        String value = ChatFormatting.stripFormatting(packet.owner());
+        if (value.contains("The Catacombs")) {
+            floor = Floor.findByName(value.split("\\(")[1].split("\\)")[0]);
+        } else if(value.contains("Kuudra's Hollow (")) {
+            kuudraTier = Floor.findByName(value.split("\\(")[1].split("\\)")[0]);
+        } else if (value.contains("Time Elapsed: ") && area.is(Island.Dungeon) && !Dungeon.isStarted()) {
+            Dungeon.setStarted(true);
+        }
     }
 
     @SubscribeEvent

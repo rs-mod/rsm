@@ -8,7 +8,7 @@ public @interface ModuleInfo {
     String[] aliases() default {};
     String id();
     Category category() default Category.OTHER;
-    int defaultKey() default -1;
+    int defaultKey() default 0;
     boolean keyIsAllowGui() default false;
     boolean keyIsMouse() default false;
     boolean alwaysDisabled() default false;
