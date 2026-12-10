@@ -59,7 +59,7 @@ public class Fonts {
     private Font getFont(String id) {
         var face = faces.get(id);
         if (face == null) {
-            throw new IllegalArgumentException("Tried to draw unregistered fonts '$id'");
+            throw new IllegalArgumentException("Tried to draw unregistered font '$id'");
         }
         return fonts.computeIfAbsent(face, k -> new Font(k.buffer(), k.info()));
     }

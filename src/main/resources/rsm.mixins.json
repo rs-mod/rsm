@@ -10,7 +10,6 @@
     "MixinChatComponentLineConsumer",
     "MixinClientConnection",
     "MixinCrossCollisionBlock",
-    "MixinEntity",
     "MixinItemCooldowns",
     "MixinLivingEntity",
     "MixinLivingEntity$SwingState",

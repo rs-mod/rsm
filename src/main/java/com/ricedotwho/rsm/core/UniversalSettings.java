@@ -77,7 +77,7 @@ public class UniversalSettings {
         Scheduler.schedule(TickEvent.Start.class, 2, UniversalSettings::onFirstTick);
     }
 
-    //I need to do this on the first tick to initialize the Palette when the thread has GL capabilities
+    // I need to do this on the first tick to initialise the Palette when the thread has GL capabilities
     private void onFirstTick() {
         try {
             general.add(commandPrefix, toggleContainerInput, openAnimation, interpolateCamera, capes, guiScale, openGui, editGui);
@@ -139,7 +139,7 @@ public class UniversalSettings {
                 try {
                     val hex = jsonElement.getAsString();
                     Color.parseHex(hex, true).ifPresent(argb -> {
-                        val color = Color.WHITE.clone(); // I can't use the function in Palette because that tries to initialize fonts
+                        val color = Color.WHITE.clone(); // I can't use the function in Palette because that tries to initialise fonts
                         color.setToColor(argb);
                         favoriteColors.add(color);
                     });
