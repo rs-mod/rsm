@@ -76,8 +76,6 @@ public class EventDispatcher {
 
         LevelRenderEvents.COLLECT_SUBMITS.register((context) -> new Render3DEvent.Extract(context).post());
 
-        LevelRenderEvents.AFTER_TRANSLUCENT_TERRAIN.register((context) -> new Render3DEvent.Last(context).post());
-
         ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE.register((_, world) -> new WorldEvent.Load(world).post());
 
         ClientReceiveMessageEvents.ALLOW_GAME.register((text, overlay) -> !new ChatEvent.Show(text, overlay).post());

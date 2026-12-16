@@ -115,12 +115,6 @@ public sealed abstract class Render3DEvent extends Event {
 
     @Getter
     @AllArgsConstructor
-    public final static class Last extends Render3DEvent {
-        private final LevelRenderContext context;
-    }
-
-    @Getter
-    @AllArgsConstructor
     public final static class Start extends Render3DEvent {
         private final LevelTerrainRenderContext context;
     }
