@@ -30,7 +30,7 @@ public class ServerIdHider extends SubModule<OpSec> {
     }
 
     public void onPostHandleSetPlayerTeam(ClientboundSetPlayerTeamPacket packet) {
-        if (packet.getParameters().isEmpty()) return;
+        if (packet.getParameters().isEmpty() || !enabled || !this.module.isEnabled()) return;
         ClientboundSetPlayerTeamPacket.Parameters params = packet.getParameters().get();
         String unformatted = ChatFormatting.stripFormatting(params.playerPrefix().getString() + params.playerSuffix().getString());
         if (!TEAM_PATTERN.matcher(packet.getName()).find()) return;

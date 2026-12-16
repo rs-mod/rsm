@@ -63,6 +63,6 @@ public enum Island {
     }
 
     public static Island getByID(String id) {
-        return IDS.get(id);
+        return IDS.getOrDefault(id, Island.Unknown);
     }
 }

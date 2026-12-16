@@ -40,7 +40,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 @Getter
-@ModuleInfo(aliases = "Leap Gui", id = "LeapGui", category = Category.DUNGEONS)
+@ModuleInfo(aliases = "Leap Gui", id = "leap-gui", category = Category.DUNGEONS)
 public class LeapGui extends Module {
     @Getter
     @SuppressWarnings("FieldMayBeFinal")
@@ -48,7 +48,7 @@ public class LeapGui extends Module {
 
     private final BooleanSetting classNames = new BooleanSetting("Class Name", false);
     private final BooleanSetting closeOnClick = new BooleanSetting("Close on Click", false);
-    private final NumberSetting<Float> scale = new NumberSetting<>("Scale", 1f, 5f, 1f, 0.1f, "x");
+    private final NumberSetting<Float> scale = new NumberSetting<>("Scale", 1f, 5f, 2f, 0.1f, "x");
     private final BooleanSetting customSorting = new BooleanSetting("Custom Sorting", false);
     private final BooleanSetting leapOnRelease = new BooleanSetting("Leap on Release", false);
     private final BooleanSetting ignoreRightClick = new BooleanSetting("Ignore right click", false);
@@ -75,7 +75,7 @@ public class LeapGui extends Module {
     private final DefaultGroupSetting rendering = new DefaultGroupSetting("Rendering", this);
     private final NumberSetting<Integer> buttonWidth = new NumberSetting<>("Button Width", 100, 300, 150, 5);
     private final NumberSetting<Integer> buttonHeight = new NumberSetting<>("Button Height", 50, 200, 75, 5);
-    private final ModeSetting fontSetting = new ModeSetting("Font", "JoseFin", List.of("JoseFin", "JoseFin Bold", "Product Sans", "SF Pro", "Nunito", "Roboto"));
+    private final ModeSetting fontSetting = new ModeSetting("Font", "JoseFin", List.of("JoseFin", "JoseFin Bold", "Product Sans", "SF Pro Rounded", "Nunito", "Roboto Medium"));
     private final NumberSetting<Float> fontSize = new NumberSetting<>("Text Size", 1f, 24f, 12f, 0.5f);
     private final NumberSetting<Float> classFontSize = new NumberSetting<>("Class Size", 1f, 24f, 8f, 0.5f);
     private final NumberSetting<Integer> textOffset = new NumberSetting<>("Class Offset", 0, 50, 10, 1);
@@ -83,15 +83,16 @@ public class LeapGui extends Module {
     private final NumberSetting<Float> buttonDistanceY = new NumberSetting<>("Button Y", 5f, 25f, 10f, 0.1f);
     private final NumberSetting<Float> buttonRounding = new NumberSetting<>("Roundness", 0f, 5f, 2f, 0.1f);
     private final NumberSetting<Float> outlineWidth = new NumberSetting<>("Hovered Width", 0.1f, 3f, 0.5f, 0.1f);
-    private final ColorSetting hoveredOutline = new ColorSetting("Hovering Outline", Color.WHITE.copy());
+    private final ColorSetting hoveredOutline = new ColorSetting("Hovering Outline", Color.WHITE);
 
-    private final ColorSetting background = new ColorSetting("Background", Color.fromHSVA(0f, 0f, 16f, 200f));
-    private final ColorSetting archer = new ColorSetting("Archer", Color.MINECRAFT_GOLD);
-    private final ColorSetting berserk = new ColorSetting("Berserk", Color.MINECRAFT_RED);
-    private final ColorSetting mage = new ColorSetting("Mage", Color.MINECRAFT_AQUA);
-    private final ColorSetting tank = new ColorSetting("Tank", Color.MINECRAFT_DARK_GREEN);
-    private final ColorSetting healer = new ColorSetting("Healer", Color.MINECRAFT_LIGHT_PURPLE);
-    private final ColorSetting unknown = new ColorSetting("Unknown", Color.BLACK.copy());
+    private final ColorSetting background = new ColorSetting("Background", Color.fromRGB(0, 0, 0, 0.5f));
+    private final ColorSetting classText = new ColorSetting("Class Text", Color.WHITE, "", false);
+    private final ColorSetting archer = new ColorSetting("Archer", Color.MINECRAFT_GOLD, "", false);
+    private final ColorSetting berserk = new ColorSetting("Berserk", Color.MINECRAFT_RED, "", false);
+    private final ColorSetting mage = new ColorSetting("Mage", Color.MINECRAFT_AQUA, "", false);
+    private final ColorSetting tank = new ColorSetting("Tank", Color.MINECRAFT_DARK_GREEN, "", false);
+    private final ColorSetting healer = new ColorSetting("Healer", Color.MINECRAFT_LIGHT_PURPLE, "", false);
+    private final ColorSetting unknown = new ColorSetting("Unknown", Color.fromRGB(111, 111, 111), "", false);
     @Getter
     private final SaveSetting<List<String>> leapOrder = new SaveSetting<>("Leap Order", "dungeon/leap", "leap_order.json", ArrayList::new, new TypeToken<List<String>>(){}.getType());
     private static final Pattern NAMES = Pattern.compile("^(\\[.*] )?(\\w{3,16})$");
@@ -145,7 +146,7 @@ public class LeapGui extends Module {
     private void onPostSetSlot(GuiEvent.SlotUpdate event) {
         if (inLeap && event.getPacket().getContainerId() == openingId && event.getPacket().getSlot() == SLOT_COUNT - 1 && queuedLeap != null) {
             click(queuedLeap);
-            if (getCloseOnClick().getValue()) mc.player.closeContainer();
+            if (closeOnClick.getValue()) mc.execute(() -> mc.player.closeContainer());
         }
     }
 
@@ -237,7 +238,7 @@ public class LeapGui extends Module {
             if (!classNames.getValue()) {
                 String clazz = lc.player.isDead() ? "Dead" : lc.player.getDClass().getDClass();
                 float clazzWidth = Fonts.width(fontSetting.getValue(), clazz, cfs);
-                Fonts.text(gfx, fontSetting.getValue(), clazz, x + buttonWidth / 2 - clazzWidth / 2, y + buttonHeight / 2 + this.textOffset.getValue().floatValue(), cfs, lc.player.isDead() ? Color.MINECRAFT_DARK_RED : Color.WHITE);
+                Fonts.text(gfx, fontSetting.getValue(), clazz, x + buttonWidth / 2 - clazzWidth / 2, y + buttonHeight / 2 + this.textOffset.getValue().floatValue(), cfs, lc.player.isDead() ? Color.MINECRAFT_DARK_RED : classText.getValue());
             }
         }
         gfx.pop();
@@ -329,22 +330,16 @@ public class LeapGui extends Module {
         if (!inLeap || !this.useNumberKeys.getValue()) return false;
         if (clicked) return true;
         if (leapTo(i) && closeOnClick.getValue()) {
-
-            assert mc.player != null;
-            mc.player.closeContainer();
+            mc.execute(() -> mc.player.closeContainer());
         }
         return true;
     }
 
-    protected boolean leapAndClose(int i) {
-        if (!inLeap) return false;
-        if (clicked) return true;
+    protected void leapAndClose(int i) {
+        if (!inLeap || clicked) return;
         if (leapTo(i) && closeOnClick.getValue()) {
-
-            assert mc.player != null;
-            mc.player.closeContainer();
+            mc.execute(() -> mc.player.closeContainer());
         }
-        return true;
     }
 
     protected boolean keyLeap(DungeonClass clazz) {
@@ -357,9 +352,7 @@ public class LeapGui extends Module {
         }
         click(candidate);
         if (closeOnClick.getValue()) {
-
-            assert mc.player != null;
-            mc.player.closeContainer();
+            mc.execute(() -> mc.player.closeContainer());
         }
         return true;
     }
@@ -374,9 +367,7 @@ public class LeapGui extends Module {
         }
         click(candidate);
         if (closeOnClick.getValue()) {
-
-            assert mc.player != null;
-            mc.player.closeContainer();
+            mc.execute(() -> mc.player.closeContainer());
         }
         return true;
     }

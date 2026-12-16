@@ -96,7 +96,7 @@ dependencies {
     annotationProcessor "systems.manifold:manifold-params:${project.manifold_version}"
     testAnnotationProcessor "systems.manifold:manifold-params:${project.manifold_version}"
 
-    runtimeOnly "me.djtheredstoner:DevAuth-fabric:1.2.2"
+//    runtimeOnly "me.djtheredstoner:DevAuth-fabric:1.2.2"
 }
 
 if (JavaVersion.current() != JavaVersion.VERSION_1_8 &&
