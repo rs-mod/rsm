@@ -1,8 +1,6 @@
 package com.ricedotwho.rsm.managers;
 
 import com.ricedotwho.rsm.core.GraphicsInit;
-import com.ricedotwho.rsm.core.Init;
-import com.ricedotwho.rsm.core.RSM;
 import com.ricedotwho.rsm.event.impl.client.TimeEvent;
 import com.ricedotwho.rsm.type.Accessor;
 import lombok.experimental.UtilityClass;
@@ -21,7 +19,7 @@ public class Timer implements Accessor {
     }
 
     public void shutdown() {
-        scheduler.shutdown();
+        scheduler.shutdownNow();
     }
 
     private static final Runnable milli = () -> new TimeEvent.Millisecond(System.currentTimeMillis()).post();

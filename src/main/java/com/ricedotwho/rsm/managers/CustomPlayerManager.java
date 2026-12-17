@@ -43,7 +43,7 @@ public class CustomPlayerManager implements Accessor {
     }
 
     public void shutdown() {
-        EXECUTOR.shutdown();
+        EXECUTOR.shutdownNow();
     }
 
     @Getter
