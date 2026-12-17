@@ -42,6 +42,7 @@
     "MixinGui",
     "MixinHud",
     "MixinKeyboardHandler",
+    "MixinLevelExtractor",
     "MixinLivingEntityRenderer",
     "MixinLivingEntityRenderState",
     "MixinLocalPlayer",
