@@ -25,11 +25,11 @@ public class Crosshair extends Module {
     private final auto colour = new ColorSetting("Colour", Color.WHITE);
     private final auto scale = new NumberSetting<>("Scale", 1, 5, 1, 1);
     private final auto dot = new NumberSetting<>("Dot", 0, 10, 0, 1);
-    private final auto width = new NumberSetting<>("Width", 0, 50, 4, 1);
-    private final auto height = new NumberSetting<>("Height", 0, 50, 4, 1);
-    private final auto gap = new NumberSetting<>("Gap", 0, 50, 2, 1);
+    private final auto width = new NumberSetting<>("Width", 0, 50, 6, 1);
+    private final auto height = new NumberSetting<>("Height", 0, 50, 6, 1);
+    private final auto gap = new NumberSetting<>("Gap", 0, 50, 3, 1);
     private final auto thickness = new NumberSetting<>("Thickness", 1, 10, 1, 1);
-    private final auto outline = new NumberSetting<>("Outline", 0, 5, 0, 1);
+    private final auto outline = new NumberSetting<>("Outline", 0, 5, 1, 1);
     private final auto outlineColour = new ColorSetting("Outline Colour", Color.fromRGB(32, 32, 32));
 
     public void extractCrosshair(GuiGraphicsExtractor gfx) {
