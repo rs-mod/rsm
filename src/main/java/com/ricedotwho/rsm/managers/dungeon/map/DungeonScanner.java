@@ -62,7 +62,7 @@ public class DungeonScanner implements Accessor {
     private boolean outOfBounds = false;
 
     // TODO: does this actually stay the same always?
-    private final int MAP_ID = 1024;
+    private Integer mapId = null;
 
     @Init
     public void init() {
@@ -98,6 +98,7 @@ public class DungeonScanner implements Accessor {
         currentRoom = null;
         shouldScan = false;
         outOfBounds = false;
+        mapId = null;
     }
 
     public boolean shouldScan() {
@@ -151,15 +152,11 @@ public class DungeonScanner implements Accessor {
     @SubscribeEvent
     private void onPacket(PacketEvent.MainReceivePost event, ClientboundMapItemDataPacket packet) {
         if (mc.level == null || mc.player == null || !Location.getArea().is(Island.Dungeon)) return;
-        if (packet.mapId().id() != MAP_ID) return;
-
-        if (DungeonInfo.getDungeonMap() == null) {
-            DungeonInfo.setDungeonMap(MapItem.getSavedData(packet.mapId(), mc.level));
-        }
-
-        if (DungeonInfo.getDungeonMap() != null) {
-            MapScanner.updateMap(DungeonInfo.getDungeonMap());
-        }
+        if (mapId == null) mapId = packet.mapId().id();
+        if (packet.mapId().id() != mapId) return;
+        var state = MapItem.getSavedData(packet.mapId(), mc.level);
+        if (state == null) return;
+        MapScanner.updateMap(state);
     }
 
     @SubscribeEvent
@@ -167,7 +164,6 @@ public class DungeonScanner implements Accessor {
         currentRoom = null;
         oldRoom = null;
     }
-
 
     public void parseSocketData(JsonObject obj) {
         if (!obj.has("playerName") || Dungeon.getPlayer(obj.get("playerName").getAsString()) == null || !obj.has("roomName")) return;

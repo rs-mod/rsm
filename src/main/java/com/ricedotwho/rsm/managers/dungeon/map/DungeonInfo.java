@@ -30,9 +30,6 @@ public class DungeonInfo {
     public int keys = 0;
     @Setter
     @Getter
-    private MapItemSavedData dungeonMap = null;
-    @Setter
-    @Getter
     private MapItemSavedData guessMapData = null;
     private final Map<String, UniqueRoom> NAME_TO_UNIQUE = new HashMap<>();
 
@@ -54,7 +51,6 @@ public class DungeonInfo {
 
         keys = 0;
 
-        dungeonMap = null;
         guessMapData = null;
     }
 
